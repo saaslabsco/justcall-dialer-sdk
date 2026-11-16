@@ -2,9 +2,14 @@
 
 export class JustCallDialerEventEmitter {
   private dialerIframe: HTMLIFrameElement;
+  private targetOrigin: string;
 
-  constructor(iframe: HTMLIFrameElement) {
+  constructor(
+    iframe: HTMLIFrameElement,
+    targetOrigin: string = "https://app.justcall.io"
+  ) {
     this.dialerIframe = iframe;
+    this.targetOrigin = targetOrigin;
   }
 
   public handleExternalDial(phoneNumber: string): void {
@@ -13,7 +18,7 @@ export class JustCallDialerEventEmitter {
         type: "dial-number",
         phoneNumber,
       },
-      "https://app.justcall.io"
+      this.targetOrigin
     );
   }
 
@@ -22,7 +27,7 @@ export class JustCallDialerEventEmitter {
       {
         type: "is-logged-in",
       },
-      "https://app.justcall.io"
+      this.targetOrigin
     );
   }
 }

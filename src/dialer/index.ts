@@ -14,10 +14,12 @@ import {
   JustcallDialerErrorCode,
   JustcallDialerError,
 } from "../utils/errors";
-import { validEmittableEvents } from "../utils/contants";
+import { validEmittableEvents, resolveDialerUrl } from "../utils/contants";
 
 export class JustCallDialer {
   private dialerId: string;
+  private dialerUrl!: string;
+  private dialerOrigin!: string;
   private dialerDiv: HTMLElement | null = null;
   private dialerIframe: HTMLIFrameElement | null = null;
   private dialerEventListeners: JustCallDialerEventListeners | null = null;
@@ -39,7 +41,19 @@ export class JustCallDialer {
         throw handleError(JustcallDialerErrorCode.browser_environment_required);
       }
 
-      const { onLogin = null, onLogout = null, dialerId, onReady = null } = props;
+      const {
+        onLogin = null,
+        onLogout = null,
+        dialerId,
+        onReady = null,
+        dialerUrl,
+      } = props;
+      const resolvedDialer = resolveDialerUrl(dialerUrl);
+      if (!resolvedDialer) {
+        throw handleError(JustcallDialerErrorCode.invalid_dialer_url);
+      }
+      this.dialerUrl = resolvedDialer.url;
+      this.dialerOrigin = resolvedDialer.origin;
       this.onLogin = onLogin;
       this.onLogout = onLogout;
       this.dialerId = dialerId;
@@ -76,7 +90,10 @@ export class JustCallDialer {
 
   private load() {
     try {
-      this.dialerIframe = getJustcallDialerIframeTempl(document);
+      this.dialerIframe = getJustcallDialerIframeTempl(
+        document,
+        this.dialerUrl
+      );
 
       this.dialerDiv?.appendChild(this.dialerIframe!);
 
@@ -87,7 +104,8 @@ export class JustCallDialer {
       });
 
       this.dialerEventEmitter = new JustCallDialerEventEmitter(
-        this.dialerIframe
+        this.dialerIframe,
+        this.dialerOrigin
       );
 
       this.dialerEventListeners.startListening();

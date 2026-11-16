@@ -8,6 +8,7 @@ export enum JustcallDialerErrorCode {
   dialer_not_ready = "dialer_not_ready",
   not_subscribed_to_event = "not_subscribed_to_event",
   browser_environment_required = "browser_environment_required",
+  invalid_dialer_url = "invalid_dialer_url",
   unknown_error = "unknown_error",
 }
 
@@ -47,6 +48,11 @@ export const handleError = (
     case JustcallDialerErrorCode.browser_environment_required:
       return new JustcallDialerError(
         JustcallDialerErrorCode.browser_environment_required
+      );
+    case JustcallDialerErrorCode.invalid_dialer_url:
+      return new JustcallDialerError(
+        JustcallDialerErrorCode.invalid_dialer_url,
+        "dialerUrl must be an absolute https URL"
       );
     default:
       return new JustcallDialerError(JustcallDialerErrorCode.unknown_error);

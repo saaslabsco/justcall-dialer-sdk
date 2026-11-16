@@ -34,6 +34,7 @@ To use the JustCall CTI, you need to create an instance of the `JustCallDialer` 
 - `onLogin`: A callback function triggered when the user logs in. It receives user details and integration settings, if any.
 - `onLogout`: A callback function triggered when the user logs out.
 - `onReady`: A callback function triggered when the JustCall Dialer is ready for use.
+- `dialerUrl` (optional): Absolute `https` URL of the JustCall dialer page to embed. Defaults to `https://app.justcall.io/dialer`. Set it when your JustCall account lives in another region, e.g. `https://app.au.justcall.io/dialer` for Australia. Messages to the dialer are sent to this URL's origin.
 
 Example:
 
@@ -270,6 +271,7 @@ The `JustcallDialerErrorCode` enum provides error codes for handling various sce
 - `no_dialer_id`: This error occurs when no dialer ID is provided.
 - `dialer_id_not_found`: This error occurs when the specified dialer ID is not found.
 - `browser_environment_required`: This error occurs when the JustCall CTI is run in non-browser environments.
+- `invalid_dialer_url`: This error occurs when `dialerUrl` is not an absolute `https` URL.
 - `unknown_error`: This error occurs when an unknown error is encountered during the operation of the JustCall CTI.
 
 These error codes are useful for identifying and handling different error scenarios in the JustCall CTI.

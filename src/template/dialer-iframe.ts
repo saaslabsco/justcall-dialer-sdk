@@ -1,9 +1,12 @@
 import { IFRAME_URL, IFRAME_ALLOWED_PERMISSIONS } from "../utils/contants";
 
-export default function getJustcallDialerIframe(document: Document) {
+export default function getJustcallDialerIframe(
+  document: Document,
+  dialerUrl: string = IFRAME_URL
+) {
   const iframeElement = document.createElement("iframe");
 
-  iframeElement.src = IFRAME_URL;
+  iframeElement.src = dialerUrl;
   iframeElement.width = "365px";
   iframeElement.height = "610px";
   iframeElement.allow = IFRAME_ALLOWED_PERMISSIONS;

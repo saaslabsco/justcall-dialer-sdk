@@ -16,6 +16,12 @@ export type JustCallDialerInitProps = {
   onLogin?: LoginCallback;
   onLogout?: LogoutCallback;
   onReady?: OnDialerReadyCallback;
+  /**
+   * Absolute https URL of the JustCall dialer page to embed. Defaults to
+   * "https://app.justcall.io/dialer". Set it for a regional JustCall app,
+   * e.g. "https://app.au.justcall.io/dialer" for the AU region.
+   */
+  dialerUrl?: string;
 };
 
 export type CallDirection = (typeof callDirections)[number];

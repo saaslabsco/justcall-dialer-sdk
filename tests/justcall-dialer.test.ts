@@ -158,3 +158,36 @@ describe("JustCallDialer", () => {
     expect(onLogoutMock).toHaveBeenCalled();
   });
 });
+
+describe("JustCallDialer dialerUrl option", () => {
+  beforeAll(() => {
+    mockDialerRuntime();
+  });
+
+  const getIframe = () =>
+    document.getElementById(DIALER_ID)!.querySelector("iframe")!;
+
+  it("defaults to the US dialer URL", () => {
+    const dialer = new JustCallDialer({ dialerId: DIALER_ID });
+    expect(getIframe().src).toBe("https://app.justcall.io/dialer");
+    dialer.destroy();
+  });
+
+  it("embeds a regional dialer URL when dialerUrl is set", () => {
+    const dialer = new JustCallDialer({
+      dialerId: DIALER_ID,
+      dialerUrl: "https://app.au.justcall.io/dialer",
+    });
+    expect(getIframe().src).toBe("https://app.au.justcall.io/dialer");
+    dialer.destroy();
+  });
+
+  it.each(["http://app.au.justcall.io/dialer", "not a url", ""])(
+    "throws invalid_dialer_url for %j",
+    (dialerUrl) => {
+      expect(
+        () => new JustCallDialer({ dialerId: DIALER_ID, dialerUrl })
+      ).toThrowError("invalid_dialer_url");
+    }
+  );
+});

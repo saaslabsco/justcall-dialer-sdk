@@ -185,6 +185,7 @@ customElements.define('markdown-style', MarkdownStyle);</script><markdown-style 
       <li><code>onLogin</code>: A callback function triggered when the user logs in. It receives user details and integration settings, if any.</li>
       <li><code>onLogout</code>: A callback function triggered when the user logs out.</li>
       <li><code>onReady</code>: A callback function triggered when the JustCall Dialer is ready for use.</li>
+      <li><code>dialerUrl</code> (optional): Absolute <code>https</code> URL of the JustCall dialer page to embed. Defaults to <code>https://app.justcall.io/dialer</code>. Set it when your JustCall account lives in another region, e.g. <code>https://app.au.justcall.io/dialer</code> for Australia. Messages to the dialer are sent to this URL's origin.</li>
     </ul>
     <p>Example:</p>
     <pre class="language-typescript"><code class="language-typescript code-highlight"><span class="code-line line-number" line="1"><span class="token keyword">import</span> <span class="token punctuation">{</span> JustCallDialer <span class="token punctuation">}</span> <span class="token keyword">from</span> <span class="token string">"@justcall/justcall-dialer-sdk"</span><span class="token punctuation">;</span>
@@ -445,6 +446,7 @@ dialer.dialNumber(&#x22;+1234567890&#x22;);
       <li><code>no_dialer_id</code>: This error occurs when no dialer ID is provided.</li>
       <li><code>dialer_id_not_found</code>: This error occurs when the specified dialer ID is not found.</li>
       <li><code>browser_environment_required</code>: This error occurs when the JustCall CTI is run in non-browser environments.</li>
+      <li><code>invalid_dialer_url</code>: This error occurs when <code>dialerUrl</code> is not an absolute <code>https</code> URL.</li>
       <li><code>unknown_error</code>: This error occurs when an unknown error is encountered during the operation of the JustCall CTI.</li>
     </ul>
     <p>These error codes are useful for identifying and handling different error scenarios in the JustCall CTI.</p>
